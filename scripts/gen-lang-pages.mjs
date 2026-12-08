@@ -46,7 +46,7 @@ import { withoutAttrs } from './lib/html.mjs';
 import { faqBlock } from './lib/seo.mjs';
 import { LANGS, PAGES } from './lib/langs.mjs';
 import {
-  feedPosts, newsGraphFor, newsPageNumber, newsPagePaths,
+  feedPageUrl, feedPosts, newsCardsHtml, newsGraphFor, newsPageNumber, newsPagePaths,
   pageSuffix, pagerMarkup, postsForPage,
 } from './lib/newspages.mjs';
 import { loadSite, ROOT, writeIfChanged } from './lib/site.mjs';
@@ -105,6 +105,28 @@ function graphFor(lang, kind, siteUrl, pagePath, title, description) {
 /** Keep the line endings the file already had. */
 function withEol(raw, text) {
   return raw.includes('\r\n') ? text.replace(/\n/g, '\r\n') : text;
+}
+
+/**
+ * The posts a news page shows, written into the page.
+ *
+ * The cards used to be drawn only by the script, so a crawler that
+ * runs nothing found the same four hand-written cards on every news
+ * page — the same words at every address, and none of them about the
+ * posts the page is for. Google read them and left the pages out of
+ * the index. The posts are written into the file now, in the
+ * language of the page; the script still redraws them from the feed
+ * when the page loads.
+ *
+ * With no posts to show — before the first sync — the hand-written
+ * cards are left where they are, so the page is never empty.
+ */
+function withNewsCards(html, posts, lang, pageUrl) {
+  if (!posts.length) return html;
+  const re = /(<!--\s*NEWS CARDS:START\s*-->)([\s\S]*?)(<!--\s*NEWS CARDS:END\s*-->)/;
+  if (!re.test(html)) throw new Error('[gen-lang-pages] news.html has no NEWS CARDS markers');
+  const cards = newsCardsHtml(posts, lang, pageUrl);
+  return html.replace(re, (m, start, _middle, end) => `${start}\n${cards}\n${end}`);
 }
 
 /**
@@ -220,6 +242,11 @@ async function main() {
       if (kind === 'products') {
         html = withCatalogue(html, products, lang, productUrl);
       }
+
+      /* The posts themselves. This goes in before the page is
+         translated, so that the picture paths are rewritten for the
+         folder the page lives in along with the rest. */
+      if (isNews) html = withNewsCards(html, newsPosts, lang, feedPageUrl());
 
       html = translatePage(html, {
         siteUrl: site.url,

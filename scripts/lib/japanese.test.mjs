@@ -187,7 +187,12 @@ test('the Japanese words are not Chinese words', () => {
 test('the Japanese pages have no Chinese words in them', async () => {
   for (const page of PAGES) {
     const file = pageFile('ja', page.path);
-    const html = await readPage(file);
+    let html = await readPage(file);
+    /* The news list is the one place where Chinese is right — see
+       the test above. The posts are written into the page now, so
+       the same exception is made here: the cards are cut out, and
+       the rest of the page is checked. */
+    html = html.replace(/<!--\s*NEWS CARDS:START\s*-->[\s\S]*?<!--\s*NEWS CARDS:END\s*-->/g, '');
     const text = html
       .replace(/<script[\s\S]*?<\/script>/g, '')
       .replace(/<style[\s\S]*?<\/style>/g, '')

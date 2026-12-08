@@ -23,7 +23,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { i18n } from '../../assets/js/data.js';
+import { photoPicture, SIZES } from '../../assets/js/photos.js';
 import { sortByDate } from './feed.mjs';
+import { escapeAttr, escapeText } from './html.mjs';
 import { ROOT } from './site.mjs';
 
 const FEED_FILE = path.join(ROOT, 'assets', 'data', 'news.json');
@@ -184,13 +186,132 @@ export function pagerMarkup(lang, page, total, paths) {
 }
 
 /**
+ * One of a post's fields in one language, falling back to the Chinese
+ * source — the same rule the pages use.
+ */
+export function fieldOf(post, field, lang) {
+  const localised = post?.[`${field}_${lang}`];
+  if (localised != null && localised !== '') return localised;
+  return post?.[field] ?? '';
+}
+
+/**
  * The headline of a post in one language, falling back to the Chinese
  * source — the same rule the pages use.
  */
 export function titleOf(post, lang) {
-  const localised = post?.[`title_${lang}`];
-  if (localised != null && localised !== '') return localised;
-  return post?.title || '';
+  return fieldOf(post, 'title', lang);
+}
+
+/* ---------- the cards ---------- */
+
+/* Where the "follow" button goes when a post names no page of its
+   own. The same address assets/js/news.js falls back to. */
+const FALLBACK_PAGE_URL = 'https://www.facebook.com/Tzerohk';
+
+/** The address of the page the feed belongs to. */
+export function feedPageUrl() {
+  for (const file of [FEED_FILE, LOCAL_FILE]) {
+    try {
+      const raw = JSON.parse(readFileSync(file, 'utf8'));
+      if (raw.page && raw.page.url) return raw.page.url;
+    } catch (e) {
+      /* No file, or no address in it — try the next one. */
+    }
+  }
+  return FALLBACK_PAGE_URL;
+}
+
+/* The two network icons. The same drawings as the ones in
+   assets/js/news.js, which redraws these cards when the page loads —
+   so the copy here is what a crawler reads, not what a visitor
+   sees, and the two cannot drift apart on screen. */
+const FB_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>' +
+  '</svg>';
+
+const IG_ICON =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>' +
+  '</svg>';
+
+/** A word the cards need, in one language. */
+function word(lang, key) {
+  const cur = i18n[lang];
+  if (cur && cur[key] != null) return cur[key];
+  const zh = i18n.zh;
+  if (zh && zh[key] != null) return zh[key];
+  const en = i18n.en;
+  if (en && en[key] != null) return en[key];
+  return key;
+}
+
+/**
+ * One post as a card, in one language.
+ *
+ * The same shape assets/js/news.js builds in the browser: the picture
+ * with its network on it, the date, the headline, the summary, and
+ * the two buttons. The words are written in, so a crawler that runs
+ * no script reads the post; the script then redraws the same card
+ * from the feed, which is what a visitor sees.
+ *
+ * The card is not given the `reveal` class the script adds — that
+ * class hides a card until a script shows it, and this one has to be
+ * there whether or not a script runs.
+ */
+export function newsCardHtml(post, lang, pageUrl = FALLBACK_PAGE_URL) {
+  const suffix = String(post?.source || '') === 'Instagram' ? '.instagram' : '';
+  const title = titleOf(post, lang) || word(lang, `home.news.latest.title${suffix}`);
+  const excerpt = fieldOf(post, 'excerpt', lang);
+  const permalink = post?.permalink || pageUrl;
+  const cta = fieldOf(post, 'cta', lang) || word(lang, `home.news.cta${suffix}`);
+  const link = post?.link || permalink;
+  const source = post?.source || word(lang, 'home.news.source');
+  const icon = post?.source === 'Instagram' ? IG_ICON
+    : (post?.source === 'HKTVmall' || post?.source === 'Watsons') ? ''
+      : FB_ICON;
+
+  const picture = post?.image
+    ? photoPicture(post.image, { alt: title, sizes: SIZES.news, width: 1200, height: 1200, loading: 'lazy' })
+    : '';
+
+  const lines = [
+    '      <article class="news-card" data-news-card>',
+    `        <a class="news-card__media${post?.image ? '' : ' news-card__media--empty'}" href="${escapeAttr(permalink)}" target="_blank" rel="noopener" aria-label="${escapeAttr(title)}">`,
+  ];
+  if (picture) lines.push(`          ${picture}`);
+  lines.push(
+    `          <span class="news-card__source">${icon}<span>${escapeText(source)}</span></span>`,
+    '        </a>',
+    '        <div class="news-card__body">',
+  );
+  if (post?.datePublished) lines.push(`          <span class="news-card__date">${escapeText(post.datePublished)}</span>`);
+  lines.push(`          <h3 class="news-card__title">${escapeText(title)}</h3>`);
+  if (excerpt) lines.push(`          <p class="news-card__excerpt">${escapeText(excerpt)}</p>`);
+  lines.push(
+    '          <div class="news-card__actions">',
+    `            <a class="btn btn--primary btn--sm" href="${escapeAttr(link)}" target="_blank" rel="noopener">${escapeText(cta)}</a>`,
+  );
+  /* A hand-written card — the launch announcement, the shop card —
+     is not a post on a page, so it gets no "follow" button. */
+  if (post?.follow !== false) {
+    const followUrl = post?.followUrl || pageUrl;
+    lines.push(
+      `            <a class="btn btn--ghost btn--sm" href="${escapeAttr(followUrl)}" target="_blank" rel="noopener">${escapeText(word(lang, `home.news.follow${suffix}`))}</a>`,
+    );
+  }
+  lines.push(
+    '          </div>',
+    '        </div>',
+    '      </article>',
+  );
+  return lines.join('\n');
+}
+
+/** The cards of one news page, as markup. */
+export function newsCardsHtml(posts, lang, pageUrl = feedPageUrl()) {
+  return posts.map((post) => newsCardHtml(post, lang, pageUrl)).join('\n\n');
 }
 
 /**

@@ -319,12 +319,23 @@ function chunkLanguage(chunk, pageLang) {
  */
 export function convertHtml(src, known) {
   const lang = known || pageLanguage(src);
+  /* The posts on a news page are written in the language they were
+     posted in — the one place on the site where a piece of a page is
+     not in the page's language (the Japanese page shows a Chinese
+     post as it was posted). Inside the cards, each piece is judged
+     on its own writing. */
+  const CARDS = /^<!--\s*NEWS CARDS:(START|END)\s*-->$/;
+  let inCards = false;
   const TOKEN = /<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>|[^<]+/g;
   return src.replace(TOKEN, (token) => {
-    if (token.startsWith('<!--')) return token;
+    if (token.startsWith('<!--')) {
+      const m = CARDS.exec(token);
+      if (m) inCards = m[1] === 'START';
+      return token;
+    }
     if (/^<(script|style)\b/i.test(token)) return token;
-    if (token.startsWith('<')) return convertTag(token, lang);
-    return convertText(token, chunkLanguage(token, lang));
+    if (token.startsWith('<')) return convertTag(token, lang, inCards);
+    return convertText(token, inCards ? languageOf(token) || lang : chunkLanguage(token, lang));
   });
 }
 
@@ -332,7 +343,7 @@ export function convertHtml(src, known) {
 const PROSE_ATTRS = new Set(['content', 'title', 'alt', 'aria-label', 'placeholder']);
 
 /** One tag: the prose attributes inside it. */
-function convertTag(tag, known) {
+function convertTag(tag, known, own = false) {
   /* The list of keywords is a list, not a sentence: it is
      separated by commas and the commas are half-width. */
   if (/^<meta\b/i.test(tag) && /\bname\s*=\s*["']keywords["']/i.test(tag)) return tag;
@@ -344,7 +355,7 @@ function convertTag(tag, known) {
       const value = dq !== undefined ? dq : sq;
       if (value === undefined) return whole;
       const quote = quoted[0];
-      const converted = convertText(value, chunkLanguage(value, known));
+      const converted = convertText(value, own ? languageOf(value) || known : chunkLanguage(value, known));
       if (converted === value) return whole;
       return `${name}${eq}${quote}${converted}${quote}`;
     },

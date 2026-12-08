@@ -20,7 +20,8 @@ import { products, productUrl, faqs, i18n, COMPANY } from '../../assets/js/data.
 import { faqBlock, faqPageNode } from './seo.mjs';
 import { GUIDES, GUIDE_HUB, guideOgImagePath } from './guides.mjs';
 import { LANGS, PAGES, pageUrl } from './langs.mjs';
-import { POSTS_PER_PAGE } from './newspages.mjs';
+import { POSTS_PER_PAGE, feedPosts, newsPageNumber, newsPagePaths, postsForPage, titleOf } from './newspages.mjs';
+import { escapeText } from './html.mjs';
 import { sitemapFor } from './sitemap.mjs';
 import { loadSite, ROOT } from './site.mjs';
 import { SPOKEN } from './spoken.mjs';
@@ -279,6 +280,42 @@ test('each news page holds five posts, and says which page it is', async () => {
       `${file}: the page does not say which page of the news it is`);
     assert.match(html, new RegExp(`data-news-limit="${POSTS_PER_PAGE}"`),
       `${file}: the page does not say how many posts it holds`);
+  }
+});
+
+test('a news page carries its posts in the markup, so a crawler reads them', async () => {
+  const posts = feedPosts();
+  const paths = newsPagePaths(posts);
+
+  for (const lang of LANGS) {
+    const prefix = lang === 'zh' ? '' : `${lang}/`;
+    for (const pagePath of paths) {
+      const file = `${prefix}${pagePath}`;
+      const html = await readPage(file);
+      const shown = postsForPage(posts, newsPageNumber(pagePath));
+      /* The cards the generator writes, and nothing else on the page
+         — the shop's own link to HKTVmall is in the header of every
+         page, and it is not a post. */
+      const region = html.match(/<!--\s*NEWS CARDS:START\s*-->[\s\S]*?<!--\s*NEWS CARDS:END\s*-->/)?.[0];
+      assert.ok(region, `${file}: the page has no NEWS CARDS markers — run: node scripts/gen-lang-pages.mjs`);
+
+      /* One card per post, with the post's own headline. */
+      const cards = (region.match(/data-news-card/g) || []).length;
+      assert.equal(cards, shown.length,
+        `${file}: ${cards} card(s) in the markup, and ${shown.length} post(s) to show`);
+
+      for (const post of shown) {
+        assert.ok(region.includes(escapeText(titleOf(post, lang))),
+          `${file}: the headline of ${post.permalink} is not in the markup`);
+      }
+
+      /* And nothing that belongs on another page. */
+      for (const post of posts) {
+        if (shown.includes(post) || !post.permalink) continue;
+        assert.ok(!region.includes(post.permalink),
+          `${file}: carries ${post.permalink}, which belongs on another page`);
+      }
+    }
   }
 });
 

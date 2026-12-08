@@ -166,7 +166,7 @@ export function guideBody(guide, lang, modified) {
 
   const crumbs = [
     '      <nav class="guide__crumbs" aria-label="' + escapeAttr(GUIDE_UI.guides[lang]) + '">',
-    `        <a href="index.html">${escapeText(GUIDE_UI.home[lang])}</a>`,
+    `        <a href="./">${escapeText(GUIDE_UI.home[lang])}</a>`,
     '        <span class="guide__crumbs-sep" aria-hidden="true">/</span>',
     `        <a href="${escapeAttr(GUIDE_HUB.path)}">${escapeText(GUIDE_UI.guides[lang])}</a>`,
     '        <span class="guide__crumbs-sep" aria-hidden="true">/</span>',
@@ -289,7 +289,7 @@ export function hubBody(lang) {
 
   const crumbs = [
     '        <nav class="guide__crumbs" aria-label="' + escapeAttr(GUIDE_UI.guides[lang]) + '">',
-    `          <a href="index.html">${escapeText(GUIDE_UI.home[lang])}</a>`,
+    `          <a href="./">${escapeText(GUIDE_UI.home[lang])}</a>`,
     '          <span class="guide__crumbs-sep" aria-hidden="true">/</span>',
     `          <span aria-current="page">${escapeText(GUIDE_UI.guides[lang])}</span>`,
     '        </nav>',

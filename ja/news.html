@@ -152,11 +152,11 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="brand" aria-label="T-ZERO 第九感">
+      <a href="./" class="brand" aria-label="T-ZERO 第九感">
         <img src="../assets/images/brand/t-zero-logo.png" alt="T-ZERO 第九感" class="brand__logo" width="32" height="32">
       </a>
       <nav class="nav" id="site-nav" aria-label="メインメニュー">
-        <a href="index.html" class="nav__link">ホーム</a>
+        <a href="./" class="nav__link">ホーム</a>
         <a href="products.html" class="nav__link">製品</a>
         <a href="guides.html" class="nav__link">購入ガイド</a>
         <a href="news.html" class="nav__link is-active">ニュース</a>
@@ -246,98 +246,108 @@
   <section class="section">
     <div class="container" data-news-list data-news-limit="5" data-news-page="1" data-news-source="instagram" data-news-keep-curated>
       <h2 class="sr-only">最新ニュース一覧</h2>
-      <article class="news-card reveal" data-news-card>
-        <a aria-label="Instagramで投稿を見る" class="news-card__media" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">
-          <img src="../assets/images/banners/carousel/11-800.jpg?v=2" srcset="../assets/images/banners/carousel/11-800.jpg?v=2 800w, ../assets/images/banners/carousel/11-1600.jpg?v=2 1600w" sizes="(max-width: 768px) 100vw, 400px"
-               alt="T-ZERO 第九感 Instagram投稿画像"
-               width="800" height="296"
-               loading="lazy" decoding="async">
-          <span class="news-card__source">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-.059-1.28-.073-1.689-.073-4.949zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <span>Instagram</span>
-          </span>
+
+      <!-- The posts this page shows. The generator writes them here, in
+           the language of the page, so that a crawler reads them without
+           running anything; the script redraws them from the feed when the
+           page loads. The cards below are what is shown when the feed
+           cannot be read at all. -->
+      <!-- NEWS CARDS:START -->
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.instagram.com/tzerojp/p/Dgoa4qPilMP/" target="_blank" rel="noopener" aria-label="等另一半，一起衝線">
+          <picture><source type="image/webp" srcset="../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-320.webp?v=2 320w, ../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-640.webp?v=2 640w, ../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-1200.webp?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px"><img src="../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-1200.jpg?v=2" srcset="../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-320.jpg?v=2 320w, ../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-640.jpg?v=2 640w, ../assets/images/news/ig-2026-12-07-Dgoa4qPilMP-1200.jpg?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px" alt="等另一半，一起衝線" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+          <span class="news-card__source"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></span>
         </a>
         <div class="news-card__body">
-          <span class="news-card__date">2026-10-06</span>
-          <h3 class="news-card__title">最新 Instagram 投稿</h3>
-          <p class="news-card__excerpt">T-ZERO 第九感の最新 Instagram 投稿をチェックして、ニュース・限定オファー・新商品情報を入手しましょう。</p>
+          <span class="news-card__date">2026-12-07</span>
+          <h3 class="news-card__title">等另一半，一起衝線</h3>
+          <p class="news-card__excerpt">真正的高手不是自己跑得快，而是懂得等另一半一起衝線。T-ZERO 第九感持久裝以控速設計配合玻尿酸潤滑，時間久了依然順滑不乾澀。</p>
           <div class="news-card__actions">
-            <a class="btn btn--primary btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram投稿を見る</a>
+            <a class="btn btn--primary btn--sm" href="https://www.instagram.com/tzerojp/p/Dgoa4qPilMP/" target="_blank" rel="noopener">Instagram投稿を見る</a>
             <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram をフォロー</a>
           </div>
         </div>
       </article>
 
-      <article class="news-card reveal" data-news-card>
-        <a aria-label="T-ZERO HKTVmall ストア" class="news-card__media" href="https://www.hktvmall.com" target="_blank" rel="sponsored noopener">
-          <img src="../assets/images/banners/carousel/9-800.jpg?v=2" srcset="../assets/images/banners/carousel/9-800.jpg?v=2 800w, ../assets/images/banners/carousel/9-1600.jpg?v=2 1600w" sizes="(max-width: 768px) 100vw, 400px"
-               alt="T-ZERO 第九感 HKTVmallで上架"
-               width="800" height="296"
-               loading="lazy" decoding="async">
-          <span class="news-card__source">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3 3h18l-2 13H5L3 3zm2.5 17a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm11 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
-            </svg>
-            <span>HKTVmall</span>
-          </span>
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.instagram.com/tzerojp/p/DghMgUigFBh/" target="_blank" rel="noopener" aria-label="緊急通報！現場發現嚴重「乾旱」警報">
+          <picture><source type="image/webp" srcset="../assets/images/news/ig-2026-12-04-DghMgUigFBh-320.webp?v=2 320w, ../assets/images/news/ig-2026-12-04-DghMgUigFBh-640.webp?v=2 640w, ../assets/images/news/ig-2026-12-04-DghMgUigFBh-1200.webp?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px"><img src="../assets/images/news/ig-2026-12-04-DghMgUigFBh-1200.jpg?v=2" srcset="../assets/images/news/ig-2026-12-04-DghMgUigFBh-320.jpg?v=2 320w, ../assets/images/news/ig-2026-12-04-DghMgUigFBh-640.jpg?v=2 640w, ../assets/images/news/ig-2026-12-04-DghMgUigFBh-1200.jpg?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px" alt="緊急通報！現場發現嚴重「乾旱」警報" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+          <span class="news-card__source"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></span>
+        </a>
+        <div class="news-card__body">
+          <span class="news-card__date">2026-12-04</span>
+          <h3 class="news-card__title">緊急通報！現場發現嚴重「乾旱」警報</h3>
+          <p class="news-card__excerpt">T-ZERO 第九感超潤滑款加入高濃度玻尿酸，水溶性配方清爽不油膩、一沖即淨，配合超薄貼服設計，告別乾澀卡關，全程順滑。</p>
+          <div class="news-card__actions">
+            <a class="btn btn--primary btn--sm" href="https://www.instagram.com/tzerojp/p/DghMgUigFBh/" target="_blank" rel="noopener">Instagram投稿を見る</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram をフォロー</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.instagram.com/tzerojp/p/DgbrRXnhePJ/" target="_blank" rel="noopener" aria-label="冷知識：為什麼仙人掌會突然開心到噴水？">
+          <picture><source type="image/webp" srcset="../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-320.webp?v=2 320w, ../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-640.webp?v=2 640w, ../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-1200.webp?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px"><img src="../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-1200.jpg?v=2" srcset="../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-320.jpg?v=2 320w, ../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-640.jpg?v=2 640w, ../assets/images/news/ig-2026-12-02-DgbrRXnhePJ-1200.jpg?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px" alt="冷知識：為什麼仙人掌會突然開心到噴水？" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+          <span class="news-card__source"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></span>
+        </a>
+        <div class="news-card__body">
+          <span class="news-card__date">2026-12-02</span>
+          <h3 class="news-card__title">冷知識：為什麼仙人掌會突然開心到噴水？</h3>
+          <p class="news-card__excerpt">根據《不負責任植物學期刊》，最耐旱的植物遇到含玻尿酸的 T-zero，表面張力也會瞬間瓦解。連仙人掌都頂不住，你呢？</p>
+          <div class="news-card__actions">
+            <a class="btn btn--primary btn--sm" href="https://www.instagram.com/tzerojp/p/DgbrRXnhePJ/" target="_blank" rel="noopener">Instagram投稿を見る</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram をフォロー</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.instagram.com/tzerojp/p/DgWXV1ZxpzC/" target="_blank" rel="noopener" aria-label="以為自己表現滿分，對方以為你還在熱身">
+          <picture><source type="image/webp" srcset="../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-320.webp?v=2 320w, ../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-640.webp?v=2 640w, ../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-1200.webp?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px"><img src="../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-1200.jpg?v=2" srcset="../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-320.jpg?v=2 320w, ../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-640.jpg?v=2 640w, ../assets/images/news/ig-2026-11-30-DgWXV1ZxpzC-1200.jpg?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px" alt="以為自己表現滿分，對方以為你還在熱身" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+          <span class="news-card__source"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></span>
+        </a>
+        <div class="news-card__body">
+          <span class="news-card__date">2026-11-30</span>
+          <h3 class="news-card__title">以為自己表現滿分，對方以為你還在熱身</h3>
+          <p class="news-card__excerpt">T-ZERO 第九感顆粒裝以精密立體圓潤顆粒增加摩擦與層次感，柔韌親膚不刮擦，貼合不移位，配合玻尿酸潤滑，告別平淡。</p>
+          <div class="news-card__actions">
+            <a class="btn btn--primary btn--sm" href="https://www.instagram.com/tzerojp/p/DgWXV1ZxpzC/" target="_blank" rel="noopener">Instagram投稿を見る</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram をフォロー</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.instagram.com/tzerojp/p/DgOjtpEmdL8/" target="_blank" rel="noopener" aria-label="持久水潤，全程不黏膩">
+          <picture><source type="image/webp" srcset="../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-320.webp?v=2 320w, ../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-640.webp?v=2 640w, ../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-1200.webp?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px"><img src="../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-1200.jpg?v=2" srcset="../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-320.jpg?v=2 320w, ../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-640.jpg?v=2 640w, ../assets/images/news/ig-2026-11-27-DgOjtpEmdL8-1200.jpg?v=2 1200w" sizes="(max-width: 768px) 100vw, 500px" alt="持久水潤，全程不黏膩" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+          <span class="news-card__source"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.785-2.619 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 8.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></span>
+        </a>
+        <div class="news-card__body">
+          <span class="news-card__date">2026-11-27</span>
+          <h3 class="news-card__title">持久水潤，全程不黏膩</h3>
+          <p class="news-card__excerpt">T-ZERO 第九感持久裝以玻尿酸滋潤配方配合持久設計，全程保持水潤順滑而不黏膩，用後容易沖洗乾淨，讓親密時刻更安心自在。</p>
+          <div class="news-card__actions">
+            <a class="btn btn--primary btn--sm" href="https://www.watsons.com.hk/zh-hk/%E7%BE%8E%E4%BA%9E-t-zero-%E7%AC%AC9%E6%84%9F-%E6%8C%81%E4%B9%85%E5%9E%8B-%E7%8E%BB%E7%92%83%E5%B0%BF%E9%85%B8%E5%AE%89%E5%85%A8%E5%A5%97-10%E5%8F%AA%E8%A3%9D/p/BP_826325" target="_blank" rel="noopener">Watsonsで購入</a>
+            <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">Instagram をフォロー</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" data-news-card>
+        <a class="news-card__media" href="https://www.hktvmall.com" target="_blank" rel="noopener" aria-label="HKTVmall に登場">
+          <img src="../assets/images/banners/carousel/9-800.jpg" alt="HKTVmall に登場" width="1200" height="1200" loading="lazy" decoding="async">
+          <span class="news-card__source"><span>HKTVmall</span></span>
         </a>
         <div class="news-card__body">
           <span class="news-card__date">2026-09-15</span>
           <h3 class="news-card__title">HKTVmall に登場</h3>
           <p class="news-card__excerpt">T-ZERO 第九感の全 4 製品が HKTVmall に登場。香港本地 1〜2 営業日で配送、すぐにお届けします。</p>
           <div class="news-card__actions">
-            <a class="btn btn--primary btn--sm" href="https://www.hktvmall.com" target="_blank" rel="sponsored noopener">HKTVmall で購入する</a>
+            <a class="btn btn--primary btn--sm" href="https://www.hktvmall.com" target="_blank" rel="noopener">HKTVmall で購入する</a>
           </div>
         </div>
       </article>
-
-      <article class="news-card reveal" data-news-card>
-        <a aria-label="処方アップグレードの詳細" class="news-card__media" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">
-          <img src="../assets/images/banners/carousel/7-800.jpg?v=2" srcset="../assets/images/banners/carousel/7-800.jpg?v=2 800w, ../assets/images/banners/carousel/7-1600.jpg?v=2 1600w" sizes="(max-width: 768px) 100vw, 400px"
-               alt="T-ZERO ヒアルロン配合改良"
-               width="800" height="296"
-               loading="lazy" decoding="async">
-          <span class="news-card__source">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-.059-1.28-.073-1.689-.073-4.949zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <span>Instagram</span>
-          </span>
-        </a>
-        <div class="news-card__body">
-          <span class="news-card__date">2026-08-20</span>
-          <h3 class="news-card__title">ヒアルロン酸処方を進化</h3>
-          <p class="news-card__excerpt">全製品に高濃度のスキンケアグレードヒアルロン酸を採用。より持続する潤滑と、敏感肌にも優しい使い心地に。</p>
-          <div class="news-card__actions">
-            <a class="btn btn--primary btn--sm" href="products.html">製品を見る</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="news-card reveal" data-news-card>
-        <a aria-label="新ブランドビジュアルの詳細" class="news-card__media" href="https://www.instagram.com/tzerojp/" target="_blank" rel="noopener">
-          <img src="../assets/images/brand/t-zero-logo.png"
-               alt="T-ZERO 第九感 新ブランドロゴ"
-               width="512" height="512"
-               loading="lazy" decoding="async">
-          <span class="news-card__source">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-.059-1.28-.073-1.689-.073-4.949zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <span>Instagram</span>
-          </span>
-        </a>
-        <div class="news-card__body">
-          <span class="news-card__date">2026-07-10</span>
-          <h3 class="news-card__title">T-ZERO ブランドビジュアル刷新</h3>
-          <p class="news-card__excerpt">第九感は新しいロゴとパッケージデザインを発表。「自然な親密さ」を、よりクリーンでモダンなビジュアルで伝えます。</p>
-          <div class="news-card__actions">
-            <a class="btn btn--primary btn--sm" href="about.html">詳細を見る</a>
-          </div>
-        </div>
-      </article>
+<!-- NEWS CARDS:END -->
     </div>
 
     <!-- The links to the pages of the news either side of this one.

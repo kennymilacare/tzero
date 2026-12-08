@@ -20,6 +20,7 @@
 | 結構化資料寫死喺 HTML 入面（唔係靠 JS 補上） | `scripts/gen-jsonld.mjs` |
 | FAQ 同 Products / LocalBusiness 結構化資料 | `assets/js/data.js`（`faqPage()`、`seo.jsonld.home`） |
 | 最新動態嘅 ItemList | `scripts/sync-news-jsonld.mjs` |
+| 每頁新聞嘅貼文寫死入 HTML（爬蟲唔使跑 JS） | `scripts/gen-lang-pages.mjs` |
 | sitemap + 自動 lastmod | `scripts/update-sitemap.mjs` |
 | 圖片壓縮（38 MB → 9 MB） | `scripts/compress-images.py` |
 | 防漂移測試 | `scripts/lib/seo.test.mjs`、`scripts/lib/lang.test.mjs`、`scripts/lib/guide.test.mjs`、`scripts/lib/submit.test.mjs` |
@@ -392,6 +393,30 @@ npm run gen:guides
 
 ---
 
+## 六之三、新聞頁嘅貼文
+
+以前新聞頁嘅卡片淨係由 JavaScript 從 `news.json` 畫出嚟。爬蟲唔跑 script，
+所以每一頁（`news.html`、`news-2.html`…，三種語言都係）見到嘅都係同樣四張
+通用卡片 —— 每一頁都一樣、又薄又重複。Google 爬完之後就唔收錄佢哋
+（「已檢索 - 目前尚未建立索引」）。
+
+而家 `scripts/gen-lang-pages.mjs` 會將**嗰一頁應該顯示嘅貼文**寫入 HTML：
+標題、摘要、日期、圖片、連結，用嗰一頁嘅語言。頁面載入之後 script 照樣
+會從 feed 再畫一次，所以訪客睇到嘅冇變。
+
+`news.html` 入面 `<!-- NEWS CARDS:START -->` 同 `<!-- NEWS CARDS:END -->`
+之間就係貼文嘅位置；冇 feed 嗰陣會保留原本嗰四張手寫卡片。
+
+日文頁嘅貼文標題係中文原文（feed 入面冇 `title_ja`），所以
+`japanese.test.mjs` 同 `punctuation.mjs` 對呢一段有例外：卡片入面嘅文字
+按佢自己嘅書寫判斷語言，唔跟頁面。想日文頁真正係日文，就要幫每篇貼文寫
+`title_ja` / `excerpt_ja`。
+
+`seo.test.mjs` 有一個測試守住：每頁嘅卡片數目同標題，同嗰一頁應該顯示嘅
+貼文一致，而且冇混入其他頁嘅貼文。
+
+---
+
 ## 七、圖片壓縮
 
 原本成個網站 38 MB，最重嗰張 banner 5.6 MB。壓完之後 9 MB。
@@ -500,8 +525,8 @@ node scripts/gen-guide-og-images.mjs   # 18 張圖（6 頁 × 3 語言）
   喺 `assets/js/data.js` 加返 `reviews` 再喺 `scripts/lib/product-page.mjs`
   加返兩個 node 就得 —— 而家 `seo.test.mjs` 會守住佢哋唔會無端端出現
 - **新聞列表寫死入 HTML** —— 產品列表已經寫死咗（`products.html` 個
-  grid 喺 HTML 入面，唔再淨係靠 JavaScript 畫），但新聞列表仲係由
-  JavaScript 畫。結構化資料（ItemList）已經齊，所以唔急
+  grid 喺 HTML 入面，唔再淨係靠 JavaScript 畫），新聞頁而家都寫死咗
+  （見「六之三」）。首頁嗰張「最新動態」卡片仲係由 JavaScript 畫
 - **Core Web Vitals** —— banner 四張圖由 2658 闊壓到 1600（手機另外有
   800 闊嗰版，用 `srcset` 揀），四張加埋由 1170 KB 跌到 446 KB；
   手機上只會載 800 闊嗰版，得 147 KB。冇顯示嗰三張 slide 亦都降到低
@@ -509,10 +534,11 @@ node scripts/gen-guide-og-images.mjs   # 18 張圖（6 頁 × 3 語言）
   上線後可以用 PageSpeed Insights 實測
   （新圖用新檔名 `*-1600.jpg` / `*-800.jpg`，原本嗰四張原圖冇郁，
   留返喺度做源檔；`scripts/compress-carousel.py` 就係由佢哋再造新圖）
-- **Search Console / Bing Webmaster 嘅帳戶** —— 呢兩樣要用人手開，要用自己嘅
-  Google / Microsoft 帳戶登入，script 做唔到。開咗之後攞 token，再跑
-  `node scripts/set-verification.mjs --google <token>` 就得 —— 一步搞掂。
-  喺 Google 嗰邊仲要「提交 sitemap」（`https://www.tzero-jp.com/sitemap.xml`），
+- **Search Console / Bing Webmaster 嘅帳戶** —— 兩邊都已經開通。Bing 用
+  `index.html` 入面嘅 meta tag 驗證；Google 嗰邊網站本身冇驗證 token
+  （repo 入面冇），即係用 DNS 或者其他方式驗證。想改用 HTML 標記驗證：
+  `node scripts/set-verification.mjs --google <token>`。
+  喺 Google 嗰邊要確認已經提交 sitemap（`https://www.tzero-jp.com/sitemap.xml`），
   不過 `robots.txt` 度已經有 `Sitemap:` 一行，Google 自己都會讀，
   手動提交只係快啲
 - **Google 唔讀 IndexNow** —— 而家只有 Bing 同 Yandex 收到即時通知。

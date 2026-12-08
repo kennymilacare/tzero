@@ -299,12 +299,12 @@ function initSearch() {
 
   /* Build static pages index */
   const pages = [
-    { title: { zh: '首頁', en: 'Home', ja: 'ホーム' },         url: 'index.html',         desc: { zh: 'T-ZERO 第九感', en: 'T-ZERO NINTH SENSE', ja: 'T-ZERO 第九感' } },
+    { title: { zh: '首頁', en: 'Home', ja: 'ホーム' },         url: './',                 desc: { zh: 'T-ZERO 第九感', en: 'T-ZERO NINTH SENSE', ja: 'T-ZERO 第九感' } },
     { title: { zh: '全部產品', en: 'All Products', ja: '全製品' }, url: 'products.html',   desc: { zh: '4 款玻尿酸安全套', en: '4 hyaluronic condoms', ja: '4 種類 ヒアルロン酸' } },
     { title: { zh: '最新動態', en: 'Latest News', ja: 'ニュース' }, url: 'news.html',       desc: { zh: '查看最新消息', en: 'Latest updates', ja: '最新ニュース' } },
     { title: { zh: '關於我們', en: 'About Us', ja: '私たちについて' }, url: 'about.html', desc: { zh: '品牌故事', en: 'Brand story', ja: 'ブランドストーリー' } },
     { title: { zh: '聯絡我們', en: 'Contact', ja: 'お問い合わせ' }, url: 'contact.html',     desc: { zh: '聯絡客服', en: 'Get in touch', ja: 'お問合せ' } },
-    { title: { zh: '常見問題', en: 'FAQ', ja: 'よくある質問' }, url: 'index.html#faq',    desc: { zh: '查看 FAQ', en: 'View FAQ', ja: 'FAQ を見る' } },
+    { title: { zh: '常見問題', en: 'FAQ', ja: 'よくある質問' }, url: './#faq',            desc: { zh: '查看 FAQ', en: 'View FAQ', ja: 'FAQ を見る' } },
     { title: { zh: '細則與條款', en: 'Terms', ja: '利用規約' }, url: 'terms.html',         desc: { zh: '私隱政策及使用條款', en: 'Privacy & terms', ja: 'プライバシー' } },
   ];
 

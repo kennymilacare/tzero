@@ -86,9 +86,13 @@ export function pageFile(lang, path) {
  * at any depth and wherever the site is published.
  */
 export function relativePath(fromLang, toLang, path) {
-  const file = path || 'index.html';
   const up = LANG_DIR[fromLang] ? '../' : '';
-  return `${up}${LANG_DIR[toLang]}${file}`;
+  /* The home page is the folder itself — /, /en/, /ja/ — which is the
+     address the canonical link and the sitemap give it. A link to
+     index.html would be a second address for the same page, and
+     Google was already crediting the clicks to en/index.html. */
+  if (!path) return `${up}${LANG_DIR[toLang]}`;
+  return `${up}${LANG_DIR[toLang]}${path}`;
 }
 
 /**
